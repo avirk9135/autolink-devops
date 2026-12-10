@@ -13,3 +13,5 @@ A PHP 8 and MySQL car rental app, built, deployed and tested by Jenkins on AWS E
 
 After a run, the app is at `http://<server>:8081`.
 Demo logins: `customer@autolink.com` and `dealer@autolink.com`, both with the password `password`.
+
+Every push to `main` triggers the pipeline through a GitHub webhook.
