@@ -568,3 +568,6 @@ async function deleteCar(id, name) {
 function esc(str) {
     return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
+
+// Temporary: deliberate lint error to test the failure email.
+if (undefinedVariable == 1) { undefinedFunction(); }
