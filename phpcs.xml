@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<ruleset name="AutoLink">
+  <description>PSR-12 with exceptions for this small procedural API.</description>
+  <file>app</file>
+  <arg name="extensions" value="php"/>
+  <arg name="encoding" value="utf-8"/>
+  <rule ref="PSR12">
+    <!-- API endpoint scripts declare handlers and run them in one file. -->
+    <exclude name="PSR1.Files.SideEffects"/>
+  </rule>
+  <!-- Long lines are reported as warnings only. -->
+  <rule ref="Generic.Files.LineLength">
+    <properties>
+      <property name="lineLimit" value="120"/>
+      <property name="absoluteLineLimit" value="0"/>
+    </properties>
+  </rule>
+</ruleset>

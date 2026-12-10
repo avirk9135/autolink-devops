@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AutoLink – Drive the Extraordinary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <a class="logo" href="index.html">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+      </div>
+      <span class="logo-text">Auto<span>Link</span></span>
+    </a>
+    <a class="nav-link" href="index.html">Browse Cars</a>
+    <a class="nav-link" href="dealer-dashboard.html">Dealer Dashboard</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-ghost" title="Toggle theme">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <span id="nav-user-label" style="color:var(--muted);font-size:.9rem;"></span>
+    <button class="btn-login"  onclick="window.location.href='login.html'">Log in</button>
+    <button class="btn-signup" onclick="window.location.href='signup.html'">Sign up</button>
+    <button id="nav-logout" class="btn-login" style="display:none;color:#ef4444;border-color:#ef4444;" onclick="logout()">Log out</button>
+  </div>
+</nav>
+
+<main>
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="booking-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-car-name">Book Car</h3>
+        <button class="btn-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-car-meta" class="meta-text">Details</p>
+        <div class="price-display"><span id="modal-car-price">$0</span> / day</div>
+        <div class="form-group" style="margin-top:1.5rem;text-align:left;">
+          <label>Pickup Date</label>
+          <div class="form-input-wrap">
+            <input type="date" id="pickup-date" style="color-scheme:dark;">
+          </div>
+        </div>
+        <div class="form-group" style="text-align:left;">
+          <label>Rental Duration (Days)</label>
+          <div class="form-input-wrap">
+            <input type="number" id="rental-days" value="1" min="1" oninput="updateTotalCost()">
+          </div>
+        </div>
+        <div class="total-calc">
+          <span>Total Estimated Cost:</span>
+          <span id="modal-total-cost" class="total-price">$0</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel"  onclick="closeModal()">Cancel</button>
+        <button class="btn-confirm" onclick="confirmBooking()">Confirm Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Drive the <span class="grad">Extraordinary</span></h1>
+    <p>Experience the freedom of the open road with our premium fleet. Instant booking, verified dealers, and unforgettable journeys await.</p>
+    <div class="search-box">
+      <div class="search-field">
+        <label>LOCATION</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <input id="s-location" type="text" placeholder="Where to?"/>
+        </div>
+      </div>
+      <div class="search-field">
+        <label>MAKE/MODEL</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99z"/></svg>
+          <input id="s-model" type="text" placeholder="e.g. Porsche"/>
+        </div>
+      </div>
+      <div class="search-field">
+        <label>MAX PRICE / DAY</label>
+        <div class="input-wrap">
+          <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+          <input id="s-price" type="number" placeholder="300"/>
+        </div>
+      </div>
+      <button class="btn-search" onclick="searchCars()">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        Search Cars
+      </button>
+    </div>
+  </section>
+
+  <!-- Why AutoLink -->
+  <section class="why-section">
+    <div class="why-card">
+      <h2>Why Choose AutoLink?</h2>
+      <p>Premium service, transparent pricing, and a fleet that impresses.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon blue">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          </div>
+          <h3>Instant Booking</h3>
+          <p>Search, choose, and book your dream car in minutes.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon plain">
+            <svg viewBox="0 0 24 24" fill="white" width="40" height="40"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99z"/></svg>
+          </div>
+          <h3>Premium Fleet</h3>
+          <p>Verified vehicles from trusted dealers. Quality you can rely on.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon green">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+          </div>
+          <h3>Transparent Pricing</h3>
+          <p>No hidden fees. What you see is exactly what you pay.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cars grid -->
+  <section class="vehicles-section">
+    <div class="vehicles-header">
+      <h2>Available Vehicles</h2>
+      <span class="badge" id="car-count">Loading…</span>
+    </div>
+    <div id="cars-grid" class="cars-grid"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
